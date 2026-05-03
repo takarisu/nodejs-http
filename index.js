@@ -4,6 +4,7 @@ const { URLSearchParams } = require('node:url');
 const pug = require('pug');
 const server = http
   .createServer((req, res) => {
+    const now = new Date().toISOString();
     console.info(`[${now}] Requested by ${req.socket.remoteAddress}`);
     res.writeHead(200, {
       'Content-Type': 'text/html; charset=utf-8'
